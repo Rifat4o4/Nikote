@@ -1,0 +1,15 @@
+.git
+.env
+.env.backup
+.env.production
+node_modules
+vendor
+tools
+storage/logs/*.log
+storage/framework/cache/*
+storage/framework/sessions/*
+storage/framework/views/*
+database/*.sqlite*
+public/build
+public/hot
+public/storage
