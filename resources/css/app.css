@@ -1,0 +1,103 @@
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', 'Hind Siliguri', ui-sans-serif, system-ui, sans-serif;
+    --font-bangla: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+
+    --color-brand-navy-950: #061527;
+    --color-brand-navy-900: #0B2545;
+    --color-brand-navy-800: #0F3057;
+    --color-brand-navy-700: #134074;
+    --color-brand-teal: #19D3C5;
+    --color-brand-blue: #1E90FF;
+    --color-brand-amber: #F59E2B;
+    --color-brand-amber-hover: #D97706;
+}
+
+:root {
+    --bg-navy: #0B2545;
+    --accent-teal: #19D3C5;
+    --accent-blue: #1E90FF;
+    --accent-amber: #F59E2B;
+}
+
+/* Glassmorphism Classes */
+.glass-panel {
+    background: rgba(11, 37, 69, 0.75);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(25, 211, 197, 0.18);
+}
+
+.glass-card {
+    background: rgba(15, 48, 87, 0.65);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(25, 211, 197, 0.14);
+}
+
+.glass-card-hover {
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.glass-card-hover:hover {
+    border-color: rgba(25, 211, 197, 0.45);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px -5px rgba(25, 211, 197, 0.15);
+}
+
+/* Glowing Button & Elements */
+.btn-primary {
+    background-color: #F59E2B;
+    color: #061527;
+    font-weight: 700;
+    transition: all 0.2s ease;
+}
+.btn-primary:hover {
+    background-color: #D97706;
+    box-shadow: 0 0 20px rgba(245, 158, 43, 0.4);
+}
+
+.btn-teal {
+    background: linear-gradient(135deg, #19D3C5, #1E90FF);
+    color: #FFFFFF;
+    font-weight: 700;
+    transition: all 0.2s ease;
+}
+.btn-teal:hover {
+    box-shadow: 0 0 20px rgba(25, 211, 197, 0.45);
+}
+
+/* Radar Animations */
+@keyframes radar-sweep {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.animate-radar-sweep {
+    animation: radar-sweep 4s linear infinite;
+    transform-origin: center center;
+}
+
+@keyframes radar-ping-ring {
+    0% {
+        transform: scale(0.6);
+        opacity: 0.8;
+    }
+    80%, 100% {
+        transform: scale(1.4);
+        opacity: 0;
+    }
+}
+
+.animate-radar-ping {
+    animation: radar-ping-ring 2.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
