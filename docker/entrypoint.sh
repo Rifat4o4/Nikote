@@ -5,8 +5,8 @@ cd /var/www/html
 
 # Configure Apache to listen on Railway's dynamic PORT (default 8080)
 PORT="${PORT:-8080}"
-sed -i "s/Listen 80/Listen ${PORT}/g" /etc/apache2/ports.conf
-sed -i "s/<VirtualHost \*:80>/<VirtualHost *:${PORT}>/g" /etc/apache2/sites-available/000-default.conf
+sed -ri "s/^Listen [0-9]+/Listen ${PORT}/g" /etc/apache2/ports.conf
+sed -ri "s/<VirtualHost \*:[0-9]+>/<VirtualHost *:${PORT}>/g" /etc/apache2/sites-available/000-default.conf
 
 # Ensure SQLite file exists if sqlite connection is active
 if [ "${DB_CONNECTION:-sqlite}" = "sqlite" ]; then
@@ -16,7 +16,7 @@ if [ "${DB_CONNECTION:-sqlite}" = "sqlite" ]; then
 fi
 
 # Ensure writable directories for Laravel runtime
-mkdir -p storage/framework/{cache,sessions,views} storage/logs bootstrap/cache
+mkdir -p storage/framework/{cache,sessions,views} storage/logs storage/app/public/parking-photos storage/app/private/nid bootstrap/cache
 chown -R www-data:www-data storage bootstrap/cache
 
 # Generate APP_KEY fallback only if none was provided via environment

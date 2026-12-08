@@ -58,12 +58,14 @@ COPY . .
 # Copy built Vite assets from Stage 1
 COPY --from=assets /app/public/build ./public/build
 
+# Ensure cache directories exist before composer package:discover runs
+RUN mkdir -p storage/framework/{cache,sessions,views} storage/logs storage/app/public storage/app/private bootstrap/cache
+
 # Install PHP production dependencies
 RUN composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist
 
 # Permissions & entrypoint
-RUN mkdir -p storage/framework/{cache,sessions,views} storage/logs bootstrap/cache \
-    && sed -i 's/\r$//' /var/www/html/docker/entrypoint.sh \
+RUN sed -i 's/\r$//' /var/www/html/docker/entrypoint.sh \
     && chown -R www-data:www-data storage bootstrap/cache \
     && chmod +x /var/www/html/docker/entrypoint.sh
 
